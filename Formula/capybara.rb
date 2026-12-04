@@ -21,9 +21,8 @@ class Capybara < Formula
   desc "Container runtime host for Apple Silicon, written in assembly"
   homepage "https://github.com/NezhaCyber/capybara"
   url "https://github.com/NezhaCyber/capybara/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "7e1568d40b0381424d1d2a99e0b38fcf68856a138eae64405c7f5b2aa9e361e9"
-  # No licence chosen yet. Add `license "..."` with an SPDX identifier before
-  # sending this to homebrew-core; a personal tap does not require it.
+  sha256 "REPLACE_WITH_SOURCE_ARCHIVE_SHA256"
+  license "MIT"
   head "https://github.com/NezhaCyber/capybara.git", branch: "main"
 
   depends_on :macos
@@ -38,10 +37,9 @@ class Capybara < Formula
 
   def caveats
     <<~EOS
-      capybara needs an arm64 Linux kernel image to boot a guest:
+      Start it. The guest image is fetched from the release on first run:
 
-        mkdir -p ~/.capybara
-        cp /path/to/Image ~/.capybara/vmlinuz
+        capybara start
 
       Then point the Docker CLI at the proxy:
 
