@@ -5,7 +5,6 @@
 #
 #   git clone https://github.com/NezhaCyber/homebrew-tap
 #   cp packaging/homebrew/capybara.rb homebrew-tap/Formula/capybara.rb
-#   # fill url + sha256 from the release workflow's job summary
 #   git -C homebrew-tap commit -am "capybara 0.1.0" && git -C homebrew-tap push
 #
 # Users then run:
@@ -21,7 +20,7 @@ class Capybara < Formula
   desc "Container runtime host for Apple Silicon, written in assembly"
   homepage "https://github.com/NezhaCyber/capybara"
   url "https://github.com/NezhaCyber/capybara/archive/refs/tags/v0.1.1.tar.gz"
-  sha256 "REPLACE_WITH_SOURCE_ARCHIVE_SHA256"
+  sha256 "ff914edb70ad546745b01b9fd585d733fd8d7dbabcc3766bf87c9af9cbd5cfef"
   license "MIT"
   head "https://github.com/NezhaCyber/capybara.git", branch: "main"
 
