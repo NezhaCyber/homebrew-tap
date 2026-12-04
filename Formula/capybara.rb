@@ -19,8 +19,8 @@
 class Capybara < Formula
   desc "Container runtime host for Apple Silicon, written in assembly"
   homepage "https://github.com/NezhaCyber/capybara"
-  url "https://github.com/NezhaCyber/capybara/archive/refs/tags/v0.1.1.tar.gz"
-  sha256 "ff914edb70ad546745b01b9fd585d733fd8d7dbabcc3766bf87c9af9cbd5cfef"
+  url "https://github.com/NezhaCyber/capybara/archive/refs/tags/v0.1.2.tar.gz"
+  sha256 "5d46f3d94fa31602857bcfbe14af9deab64b1578cc644aefc4e07d4d27131f22"
   license "MIT"
   head "https://github.com/NezhaCyber/capybara.git", branch: "main"
 
