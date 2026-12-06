@@ -5,6 +5,7 @@
 #
 #   git clone https://github.com/NezhaCyber/homebrew-tap
 #   cp packaging/homebrew/capybara.rb homebrew-tap/Formula/capybara.rb
+#   # fill url + sha256 from the release workflow's job summary
 #   git -C homebrew-tap commit -am "capybara 0.1.0" && git -C homebrew-tap push
 #
 # Users then run:
@@ -19,8 +20,8 @@
 class Capybara < Formula
   desc "Container runtime host for Apple Silicon, written in assembly"
   homepage "https://github.com/NezhaCyber/capybara"
-  url "https://github.com/NezhaCyber/capybara/archive/refs/tags/v0.1.6.tar.gz"
-  sha256 "53bf5db3cec84fd57748e0961a1d3dcecc999c58cae679a3a09422b8a9e47cb7"
+  url "https://github.com/NezhaCyber/capybara/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "25b02e42d3a15edc82fc39dffa418e7205858a99a4933f12c9d77ee85537104c"
   license "MIT"
   head "https://github.com/NezhaCyber/capybara.git", branch: "main"
 
@@ -29,8 +30,10 @@ class Capybara < Formula
 
   def install
     system "make", "host"
+    system "make", "mcp"
     system "make", "sign"
     bin.install "build/capybara"
+    bin.install "build/capybara-mcp"
     pkgshare.install "capybara.entitlements"
   end
 
@@ -43,11 +46,17 @@ class Capybara < Formula
       Then point the Docker CLI at the proxy:
 
         export DOCKER_HOST=unix://$HOME/.capybara/docker.sock
+
+      To let an MCP client drive capybara, add the snippet this prints to its
+      config file:
+
+        capybara-mcp --print-config
     EOS
   end
 
   test do
     assert_match "capybara", shell_output("#{bin}/capybara version")
     assert_match "usage: capybara", shell_output("#{bin}/capybara help")
+    assert_match "mcpServers", shell_output("#{bin}/capybara-mcp --print-config")
   end
 end
